@@ -1,0 +1,107 @@
+@BoligAPI_HostAddress = https://localhost:7083
+
+###
+# Swagger UI:
+# https://localhost:7083/swagger
+
+### Properties - search
+GET {{BoligAPI_HostAddress}}/api/properties/search?location=København&minPrice=1000000&maxPrice=3000000
+Accept: application/json
+
+### Properties - detail (replace `url`)
+GET {{BoligAPI_HostAddress}}/api/properties/detail?url=https%3A%2F%2Fwww.boligsiden.dk%2Fadresse%2F...
+Accept: application/json
+
+### Scraper options - get
+GET {{BoligAPI_HostAddress}}/api/scraping/boligsiden/options
+Accept: application/json
+
+### Scraper options - update (edit fields as needed)
+PUT {{BoligAPI_HostAddress}}/api/scraping/boligsiden/options
+Content-Type: application/json
+
+{
+  "baseUrl": "https://www.boligsiden.dk",
+  "searchPath": "/tilsalg/ejerlejlighed",
+  "headless": false,
+  "defaultTimeoutSeconds": 30,
+  "postNavigationDelayMs": 500,
+  "searchResultsReadyTimeoutSeconds": 12,
+  "allowUiFilterFallback": false,
+  "allowInteractiveChallengeSolve": true,
+  "interactiveChallengeSolveTimeoutSeconds": 120,
+  "enableCaching": true,
+  "cacheSearchResults": true,
+  "cachePropertyDetails": true,
+  "cacheDurationMinutes": 360,
+  "cacheMaxEntries": 200,
+  "cacheDirectory": null,
+  "selectors": {
+    "searchCardSelector": "[data-testid='case-list-card'], [data-testid='search-result-card'], article[data-testid='search-result'], [data-testid='property-list-item']",
+    "searchInputSelector": "input[data-testid='search-input']",
+    "addressSelector": "[data-testid='search-result-address'], [data-testid='address'], a[data-testid='search-result-link'] h2, h2, div.font-bold",
+    "priceSelector": "[data-testid='search-result-price'], [data-testid='price'], [aria-label*='Pris'], span.font-bold:has-text('kr')",
+    "sizeSelector": "[data-testid='search-result-size'], [data-testid='size'], [aria-label*='m²'], [aria-label*='m2'], div.flex-wrap span:has-text('m²'), div.flex-wrap span:has-text('m2')",
+    "roomsSelector": "[data-testid='search-result-rooms'], [data-testid='rooms'], [aria-label*='værelse'], [aria-label*='rum'], div.flex-wrap span:has-text('vær')",
+    "ownerExpensesSelector": "[data-testid='owner-expenses'], [aria-label*='Ejerudgift'], div.flex-wrap span:has-text('kr./md')",
+    "cardUrlSelector": "a[href^='/adresse/'], a[href*='/tilsalg'], a[href*='/salg']",
+    "cardImageSelector": "[data-testid='search-result-image'] img, picture img, img[src]",
+    "zipSelector": "[data-testid='zip'], [aria-label*='postnummer']",
+    "detailAddressSelector": "[data-testid='address'], h1",
+    "detailPriceSelector": "[data-testid='price'], [aria-label*='Pris']",
+    "detailSizeSelector": "[data-testid='size'], [aria-label*='m²'], [aria-label*='m2']",
+    "detailRoomsSelector": "[data-testid='rooms'], [aria-label*='værelse'], [aria-label*='rum']",
+    "detailOwnerExpensesSelector": "[data-testid='owner-expenses'], [aria-label*='Ejerudgift']",
+    "detailEnergyLabelSelector": "[data-testid='energy-label']",
+    "detailYearBuiltSelector": "[data-testid='year-built'], [aria-label*='Byggeår']",
+    "detailRealtorSelector": "[data-testid='realtor-name'], [aria-label*='mægler']",
+    "detailImageSelector": "img[src*='boligsiden'], img[src*='images.boligsiden'], [data-testid='gallery-image'] img"
+  }
+}
+
+### Scraper options - reset
+POST {{BoligAPI_HostAddress}}/api/scraping/boligsiden/options/reset
+
+### Login
+POST {{BoligAPI_HostAddress}}/api/login/login
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "Test1234"
+}
+
+### Users - create
+POST {{BoligAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "email": "demo@example.com",
+  "passwordHash": "Test1234",
+  "income1": 0,
+  "savings": 0,
+  "debt1": 0,
+  "maxDebtFactor": 4.0,
+  "minPriceSetting": 0,
+  "maxPriceSetting": 0,
+  "minM2": 0,
+  "preferredZipCodes": ""
+}
+
+### Users - list
+GET {{BoligAPI_HostAddress}}/api/users
+Accept: application/json
+
+### Users - get by id
+GET {{BoligAPI_HostAddress}}/api/users/1
+Accept: application/json
+
+### Chatbot
+POST {{BoligAPI_HostAddress}}/api/chatbot/ask
+Content-Type: application/json
+
+{
+  "userMessage": "Hvad er fordelene ved at bo i København?",
+  "context": "Svar kort."
+}
